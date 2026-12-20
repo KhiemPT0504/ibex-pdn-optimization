@@ -1,0 +1,5 @@
+Direct tap references: 423
+Unimplanted active without poly: TAPCELL_X1 2
+M7 net IDs: {'VDD': 63, 'VSS': 2}
+VSS contacts by M1 net ID: Counter({2: 846}) well regions: 85 without expected tap: 0
+VDD contacts by M1 net ID: Counter({63: 846}) well regions: 85 without expected tap: 0

@@ -1,0 +1,36 @@
+--- FreePDK45.lylvs	2026-12-20 10:14:12.000000000 +0700
++++ tapcheck.lylvs	2026-12-20 17:22:04.347958592 +0700
+@@ -28,7 +28,7 @@
+ if $report
+   report($report)
+ else
+-  report_lvs("lvs_report.lvsdb")
++  report_lvs("tapcheck.lvsdb")
+ end
+ 
+ if $schematic
+@@ -121,6 +121,7 @@
+ active_in_nwell = active &amp; nwell
+ pactive    = active_in_nwell &amp; pplus
+ ntie       = active_in_nwell &amp; nplus
++ntie = ntie + active_in_nwell.not_interacting(nplus + pplus + poly)
+ pgate      = pactive &amp; poly
+ psd        = pactive - pgate
+ lv_pgate   = pgate - vtg - thkox
+@@ -130,6 +131,7 @@
+ active_in_pwell = active &amp; pwell
+ nactive    = active_in_pwell &amp; nplus
+ ptie       = active_in_pwell &amp; pplus
++ptie = ptie + active_in_pwell.not_interacting(nplus + pplus + poly)
+ ngate      = nactive &amp; poly
+ nsd        = nactive - ngate
+ lv_ngate   = ngate - vtg - thkox
+@@ -218,7 +220,7 @@
+ for pat in %w(XOR* XNOR* TLAT* TINV* TBUF* SDFF* OR* OAI*  NOR* NAND* MUX* LOGIC* INV* HA* FILLCELL*
+               FA* DLL* DLH* DFF* DFFS* DFFR* DFFRS* CLKGATE*  CLKBUF* BUF* AOI* ANTENNA* AND*)
+   connect_explicit(pat, [ "NWELL", "VDD" ])
+-  connect_explicit(pat, [ "BULK", "VSS" ])
++  connect_explicit(pat, [ "BULK", "PWELL", "VSS" ])
+ end
+ 
+ # NangateOpenCellLibrary Digital gates  VDD VSS implicit connection due to lack of taps insides the cells
